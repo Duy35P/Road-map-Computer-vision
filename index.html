@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Vision Engineer — Learning Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F4EE;
+    --surface: #FFFFFF;
+    --surface2: #F0EDE6;
+    --ink: #1A1714;
+    --ink2: #5C5751;
+    --ink3: #9B9590;
+    --accent: #1D6B45;
+    --accent-light: #E1F5EE;
+    --accent2: #8B4513;
+    --accent2-light: #FEF3EA;
+    --warn: #854F0B;
+    --warn-light: #FAEEDA;
+    --border: rgba(26,23,20,0.1);
+    --border2: rgba(26,23,20,0.06);
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 40px 100px;
+  }
+
+  /* HEADER */
+  .header {
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 40px;
+    margin-bottom: 56px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+  }
+
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: var(--ink3);
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px;
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .header-meta {
+    text-align: right;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+
+  .meta-label {
+    font-size: 12px;
+    color: var(--ink3);
+    line-height: 1.6;
+  }
+
+  /* INTRO */
+  .intro {
+    max-width: 600px;
+    margin-bottom: 60px;
+  }
+
+  .intro p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink2);
+    font-weight: 300;
+  }
+
+  .intro p strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* DIRECTION BLOCK */
+  .direction-block {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 4px;
+    padding: 32px 36px;
+    margin-bottom: 60px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .direction-icon {
+    font-family: 'DM Serif Display', serif;
+    font-size: 64px;
+    line-height: 1;
+    opacity: 0.3;
+    font-style: italic;
+  }
+
+  .direction-content h2 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+
+  .direction-content p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    line-height: 1.4;
+    font-style: italic;
+  }
+
+  /* TIMELINE */
+  .timeline-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .timeline-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .phases {
+    display: grid;
+    gap: 0;
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    position: relative;
+  }
+
+  .phase-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+  }
+
+  .phase-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--bg);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .phase-dot.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-light);
+  }
+
+  .phase-line {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+
+  .phase:last-child .phase-line {
+    display: none;
+  }
+
+  .phase-duration {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ink3);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    margin-left: -4px;
+    align-self: center;
+  }
+
+  .phase-body {
+    padding: 0 0 36px 28px;
+  }
+
+  .phase-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--ink3);
+    margin-bottom: 6px;
+  }
+
+  .phase-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .phase-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink2);
+  }
+
+  .tag.code { background: var(--accent-light); border-color: transparent; color: var(--accent); }
+  .tag.tool { background: var(--blue-light); border-color: transparent; color: var(--blue); }
+  .tag.concept { background: var(--purple-light); border-color: transparent; color: var(--purple); }
+  .tag.deploy { background: var(--warn-light); border-color: transparent; color: var(--warn); }
+
+  .phase-project {
+    font-size: 13px;
+    color: var(--ink2);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .phase-project::before {
+    content: '→';
+    color: var(--accent);
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* SKILLS GRID */
+  .skills-section {
+    margin-bottom: 60px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .skill-cell {
+    background: var(--surface);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .skill-rank {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--ink3);
+    letter-spacing: 0.1em;
+  }
+
+  .skill-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .skill-bar {
+    height: 2px;
+    background: var(--border2);
+    border-radius: 1px;
+    margin-top: 4px;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+
+  /* PORTFOLIO */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .project-card.green::before { background: var(--accent); }
+  .project-card.blue::before { background: var(--blue); }
+  .project-card.amber::before { background: var(--warn); }
+  .project-card.purple::before { background: var(--purple); }
+
+  .project-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 8px;
+  }
+
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  .doc-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink3);
+  }
+
+  .total-time {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--ink);
+  }
+
+  .total-time span {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink3);
+    display: block;
+    text-align: right;
+    margin-top: 2px;
+  }
+
+  /* ─── ANIMATIONS ─── */
+
+  /* Fade-up for scroll reveal */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Slide-in from left */
+  @keyframes slideLeft {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Skill bar fill */
+  @keyframes barGrow {
+    from { width: 0 !important; }
+    to   { /* inline width stays */ }
+  }
+
+  /* Dot pulse for active */
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px var(--accent-light); }
+    50%       { box-shadow: 0 0 0 8px var(--accent-light); }
+  }
+
+  /* Line draw (timeline connector) */
+  @keyframes lineDraw {
+    from { transform: scaleY(0); transform-origin: top; }
+    to   { transform: scaleY(1); transform-origin: top; }
+  }
+
+  /* Header entrance */
+  @keyframes headerReveal {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Badge pop */
+  @keyframes badgePop {
+    0%   { transform: scale(0.7); opacity: 0; }
+    70%  { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+
+  /* Tag float-in */
+  @keyframes tagIn {
+    from { opacity: 0; transform: scale(0.85) translateY(4px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Shimmer over direction block */
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* ─── INITIAL STATES ─── */
+
+  .header { animation: headerReveal 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+  .badge  { animation: badgePop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.4s both; }
+
+  .intro  { opacity: 0; animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.3s both; }
+
+  .direction-block {
+    opacity: 0;
+    animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.55s both;
+    overflow: hidden;
+  }
+
+  /* Shimmer sweep on direction block */
+  .direction-block::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg,
+      transparent 30%,
+      rgba(255,255,255,0.12) 50%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.8s ease-in-out 1.2s 1;
+    pointer-events: none;
+  }
+  .direction-block { position: relative; }
+
+  .timeline-label { opacity: 0; animation: slideLeft 0.6s ease 0.5s both; }
+
+  /* Phases: each one revealed via JS IntersectionObserver */
+  .phase {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1),
+                transform 0.55s cubic-bezier(0.22,1,0.36,1);
+  }
+  .phase.visible { opacity: 1; transform: translateY(0); }
+
+  /* Phase line draw */
+  .phase-line {
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.5s cubic-bezier(0.22,1,0.36,1) 0.2s;
+  }
+  .phase.visible .phase-line { transform: scaleY(1); }
+
+  /* Dot pop */
+  .phase-dot {
+    transform: scale(0);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1) 0.05s;
+  }
+  .phase.visible .phase-dot { transform: scale(1); }
+
+  .phase-dot.active { animation: pulse 2.4s ease-in-out infinite; }
+
+  /* Tags stagger inside visible phase */
+  .phase.visible .tag {
+    animation: tagIn 0.35s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .phase.visible .tag:nth-child(1) { animation-delay: 0.18s; }
+  .phase.visible .tag:nth-child(2) { animation-delay: 0.24s; }
+  .phase.visible .tag:nth-child(3) { animation-delay: 0.30s; }
+  .phase.visible .tag:nth-child(4) { animation-delay: 0.36s; }
+  .phase.visible .tag:nth-child(5) { animation-delay: 0.42s; }
+  .phase.visible .tag:nth-child(6) { animation-delay: 0.48s; }
+
+  /* Skills section */
+  .skills-section { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .skills-section.visible { opacity: 1; transform: translateY(0); }
+
+  /* Skill bar animated fill */
+  .skill-bar-fill {
+    width: 0 !important;
+    transition: width 1s cubic-bezier(0.22,1,0.36,1);
+  }
+  .skills-section.visible .skill-bar-fill { width: var(--target-width) !important; }
+
+  /* Skill cell hover */
+  .skill-cell {
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .skill-cell:hover {
+    background: var(--accent-light);
+    transform: translateY(-2px);
+    z-index: 1;
+    position: relative;
+  }
+
+  /* Portfolio cards */
+  .portfolio-grid { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s; }
+  .portfolio-grid.visible { opacity: 1; transform: translateY(0); }
+
+  .project-card {
+    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),
+                box-shadow 0.3s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 12px 32px rgba(26,23,20,0.10);
+  }
+
+  /* Hover on phase body */
+  .phase-body {
+    transition: opacity 0.2s ease;
+  }
+  .phase:hover .phase-body { opacity: 0.85; }
+  .phase:hover .phase-dot  { border-color: var(--accent); }
+
+  @media print {
+    body { background: white; }
+    .page { padding: 40px; }
+
+    /* Reset all animations for print */
+    *, *::before, *::after { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+    .skill-bar-fill { width: var(--target-width) !important; }
+  }
+
+  @media (max-width: 680px) {
+    .page { padding: 32px 20px 60px; }
+    h1 { font-size: 36px; }
+    .header { grid-template-columns: 1fr; }
+    .header-meta { text-align: left; }
+    .direction-block { grid-template-columns: 1fr; }
+    .direction-icon { display: none; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .phase { grid-template-columns: 60px 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="header-tag">Learning Roadmap</div>
+      <h1>Computer <em>Vision</em> Engineer</h1>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <p>
+      Định hướng  — thiên về kỹ năng engineering và triển khai thực tế. Với nền tảng web/backend sẵn có, lộ trình này được thiết kế để xây dựng hệ thống AI thực tiễn.
+    </p>
+  </div>
+
+  <!-- DIRECTION -->
+  <div class="direction-block">
+    <div class="direction-icon">"</div>
+    <div class="direction-content">
+      <h2>Mục tiêu nghề nghiệp</h2>
+      <p>Xây dựng và triển khai hệ thống Computer Vision thực tế — từ xử lý ảnh, huấn luyện mô hình, đến deployment lên production.</p>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline-label">Lộ trình học tập — 8 giai đoạn</div>
+
+  <div class="phases">
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-number">Giai đoạn 01</div>
+        <div class="phase-title">Foundation</div>
+        <div class="phase-items">
+          <span class="tag code">Python OOP</span>
+          <span class="tag code">NumPy</span>
+          <span class="tag code">Pandas</span>
+          <span class="tag tool">Git / GitHub</span>
+          <span class="tag">Virtual Env</span>
+        </div>
+        <div class="phase-project">Nắm vững Python nền tảng, quản lý source code.</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-number">Giai đoạn 02</div>
+        <div class="phase-title">OpenCV & Image Processing</div>
+        <div class="phase-items">
+          <span class="tag code">OpenCV</span>
+          <span class="tag concept">Threshold</span>
+          <span class="tag concept">Edge Detection</span>
+          <span class="tag concept">Contour</span>
+          <span class="tag concept">Histogram</span>
+        </div>
+        <div class="phase-project">Project: Nhận diện màu, webcam processing, OCR cơ bản.</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-number">Giai đoạn 03</div>
+        <div class="phase-title">Machine Learning Cơ Bản</div>
+        <div class="phase-items">
+          <span class="tag code">scikit-learn</span>
+          <span class="tag concept">Train / Test Split</span>
+          <span class="tag concept">Overfitting</span>
+          <span class="tag concept">Precision / Recall</span>
+        </div>
+        <div class="phase-project">Hiểu cách đánh giá mô hình — nền tảng quan trọng trước khi học Deep Learning.</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-number">Giai đoạn 04 — Cốt lõi</div>
+        <div class="phase-title">Deep Learning Fundamentals</div>
+        <div class="phase-items">
+          <span class="tag code">PyTorch</span>
+          <span class="tag concept">Neural Network</span>
+          <span class="tag concept">Backpropagation</span>
+          <span class="tag concept">DataLoader</span>
+          <span class="tag">Training Loop</span>
+        </div>
+        <div class="phase-project">Xây dựng và huấn luyện mô hình từ đầu với PyTorch.</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-number">Giai đoạn 05 — Trọng tâm</div>
+        <div class="phase-title">CV Deep Learning</div>
+        <div class="phase-items">
+          <span class="tag concept">CNN</span>
+          <span class="tag concept">Transfer Learning</span>
+          <span class="tag code">YOLO</span>
+          <span class="tag concept">Object Detection</span>
+          <span class="tag concept">Segmentation</span>
+          <span class="tag">ResNet · EfficientNet</span>
+        </div>
+        <div class="phase-project">Image classification, object detection, segmentation với các kiến trúc hiện đại.</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-number">Giai đoạn 06</div>
+        <div class="phase-title">Real-world CV Engineering</div>
+        <div class="phase-items">
+          <span class="tag tool">Weights & Biases</span>
+          <span class="tag tool">TensorBoard</span>
+          <span class="tag code">ONNX</span>
+          <span class="tag code">TensorRT</span>
+          <span class="tag concept">GPU / CUDA</span>
+          <span class="tag">Data Augmentation</span>
+        </div>
+        <div class="phase-project">Tối ưu hoá inference, quản lý experiments, xử lý dataset production-grade.</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-number">Giai đoạn 07</div>
+        <div class="phase-title">Deployment & AI System</div>
+        <div class="phase-items">
+          <span class="tag code">FastAPI</span>
+          <span class="tag tool">Docker</span>
+          <span class="tag tool">PostgreSQL</span>
+          <span class="tag tool">Redis</span>
+          <span class="tag deploy">AWS / GCP</span>
+          <span class="tag deploy">Hugging Face</span>
+        </div>
+        <div class="phase-project">Deploy model thực tế, containerization, tích hợp database và cloud.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SKILLS -->
+  <div class="skills-section">
+    <div class="timeline-label">Kỹ năng cốt lõi cần nắm vững</div>
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <div class="skill-rank">01</div>
+        <div class="skill-name">Python</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width: 100%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-rank">02</div>
+        <div class="skill-name">PyTorch</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width: 92%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-rank">03</div>
+        <div class="skill-name">OpenCV</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width: 88%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-rank">04</div>
+        <div class="skill-name">YOLO</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width: 82%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-rank">05</div>
+        <div class="skill-name">Git / GitHub</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width: 85%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-rank">06</div>
+        <div class="skill-name">FastAPI</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width: 75%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-rank">07</div>
+        <div class="skill-name">Docker</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width: 70%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-rank">08</div>
+        <div class="skill-name">Deployment</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width: 68%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-rank">09</div>
+        <div class="skill-name">Debugging</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width: 80%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-rank">10</div>
+        <div class="skill-name">System Thinking</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width: 90%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <div class="timeline-label">Portfolio mục tiêu</div>
+  <div class="portfolio-grid">
+    <div class="project-card green">
+      <div class="project-type">Vision System</div>
+      <div class="project-name">Realtime Object Detection</div>
+      <div class="project-desc">YOLO + FastAPI + Docker, deploy lên cloud với live demo video.</div>
+    </div>
+    <div class="project-card blue">
+      <div class="project-type">Document AI</div>
+      <div class="project-name">OCR System</div>
+      <div class="project-desc">Pipeline xử lý văn bản từ ảnh scan, tích hợp database.</div>
+    </div>
+    <div class="project-card amber">
+      <div class="project-type">Dashboard</div>
+      <div class="project-name">AI Monitoring Dashboard</div>
+      <div class="project-desc">Tracking model performance, visualize kết quả inference realtime.</div>
+    </div>
+    <div class="project-card purple">
+      <div class="project-type">Classification</div>
+      <div class="project-name">Transfer Learning App</div>
+      <div class="project-desc">Fine-tune EfficientNet/MobileNet cho bài toán domain cụ thể.</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+  </div>
+
+</div>
+
+<script>
+  // ─── Set CSS custom props for skill bar targets ───
+  document.querySelectorAll('.skill-bar-fill').forEach(el => {
+    const w = el.style.width;
+    el.style.setProperty('--target-width', w);
+    el.style.width = '0';
+  });
+
+  // ─── IntersectionObserver for scroll reveal ───
+  const observerOpts = { threshold: 0.15 };
+
+  const revealOnce = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, observerOpts);
+
+  // Phases — staggered delay per index
+  document.querySelectorAll('.phase').forEach((phase, i) => {
+    phase.style.transitionDelay = `${i * 0.08}s`;
+    revealOnce.observe(phase);
+  });
+
+  // Sections
+  document.querySelectorAll('.skills-section, .portfolio-grid').forEach(el => {
+    revealOnce.observe(el);
+  });
+
+  // ─── Timeline label re-animate on scroll ───
+  const tlLabel = document.querySelector('.timeline-label');
+  if (tlLabel) revealOnce.observe(tlLabel);
+
+  // ─── Cursor trail on direction block (subtle) ───
+  const dirBlock = document.querySelector('.direction-block');
+  if (dirBlock) {
+    dirBlock.addEventListener('mousemove', e => {
+      const rect = dirBlock.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+      const y = ((e.clientY - rect.top)  / rect.height * 100).toFixed(1);
+      dirBlock.style.background =
+        `radial-gradient(circle at ${x}% ${y}%, #22855a 0%, #1D6B45 60%)`;
+    });
+    dirBlock.addEventListener('mouseleave', () => {
+      dirBlock.style.background = '';
+    });
+  }
+</script>
+</body>
+</html>
